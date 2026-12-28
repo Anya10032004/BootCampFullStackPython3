@@ -1,0 +1,939 @@
+/* ============================================================
+   1. CSS VARIABLES (VARIABEL GLOBAL)
+   ============================================================ */
+
+/*
+   :root adalah tempat untuk menyimpan variabel CSS.
+   Variabel adalah nilai yang bisa kita gunakan berulang kali.
+
+   Kenapa menggunakan variabel?
+   Misalnya, website kita menggunakan warna hijau di 10 tempat.
+   Kalau suatu hari ingin mengganti warna hijau tersebut,
+   kita cukup mengubah nilainya di sini, tidak perlu mencari
+   dan mengganti warna satu per satu di seluruh CSS.
+
+   Cara membuat variabel:
+   --nama-variabel: nilai;
+
+   Cara menggunakan variabel:
+   var(--nama-variabel);
+*/
+
+:root {
+    /* Warna background utama seluruh halaman website */
+    --warna-latar: #f7f9fb;
+
+    /* Warna background untuk kartu (card), misalnya kotak artikel */
+    --warna-kartu: #ffffff;
+
+    /* Warna teks utama, seperti judul dan isi paragraf */
+    --warna-teks: #1f2933;
+
+    /* Warna teks sekunder, untuk informasi tambahan yang
+       tidak perlu terlalu menonjol */
+    --warna-redup: #5b6b7a;
+
+    /* Warna utama website, misalnya tombol, link, dan aksen */
+    --warna-utama: #0f766e;
+
+    /* Versi lebih gelap dari warna utama.
+       Bisa digunakan saat tombol di-hover atau untuk variasi warna */
+    --warna-utama-gelap: #0b5a54;
+
+    /* Warna garis pembatas atau border pada elemen */
+    --warna-garis: #d9e1e8;
+
+    /* Mengatur tingkat kelengkungan sudut elemen.
+       Semakin besar angkanya, semakin bulat sudutnya.
+       Contohnya digunakan untuk card, tombol, dan kotak input */
+    --radius: 12px;
+}
+
+
+/* ============================================================
+   2. ELEMEN DASAR (GLOBAL ELEMENT STYLING)
+   ============================================================ */
+
+/*
+   Selector adalah cara CSS memilih elemen HTML yang ingin
+   kita atur tampilannya.
+
+   Contoh:
+   body = memilih elemen <body>
+   h1   = memilih semua elemen <h1>
+   p    = memilih semua elemen <p>
+
+   Bagian ini mengatur tampilan dasar website agar konsisten.
+*/
+
+
+/* ---------- HTML ---------- */
+
+html {
+    /* Membuat perpindahan halaman menjadi halus ketika
+       pengguna mengklik link yang mengarah ke bagian tertentu.
+
+       Contoh: klik menu "About" lalu halaman scroll perlahan
+       menuju elemen yang memiliki id="about". */
+    scroll-behavior: smooth;
+}
+
+
+/* ---------- BODY ---------- */
+
+body {
+    /* Menghilangkan jarak luar bawaan browser.
+       Secara default, browser biasanya memberikan margin
+       di sekitar halaman. Nilai 0 membuat halaman mulai
+       tepat dari tepi area browser. */
+    margin: 0;
+    /*Margin determines distance between html elements(ex: jarak antara <h1> and <p> adalah margin)
+
+    /* Mengatur jenis huruf yang digunakan di seluruh website.
+       Browser mencoba font dari kiri ke kanan.
+       Jika font pertama tidak tersedia, browser mencoba
+       font berikutnya sebagai alternatif. */
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    /* Mengatur jarak vertikal antarbaris teks.
+       Nilai 1.6 berarti tinggi baris sekitar 1.6 kali ukuran font.
+       Tujuannya agar paragraf lebih nyaman dibaca dan tidak
+       terlihat terlalu rapat. */
+
+    line-height: 1.6
+        /*Line-height determines the distance between lines of text(jarak antar baris teks) vertically */
+
+        /* Mengatur warna teks secara umum.
+       Mengambil nilai warna dari variabel --warna-teks
+       yang sudah kita buat di bagian :root. */
+        color: var(--warna-teks);
+
+    /* Mengatur warna background seluruh halaman website.
+       Mengambil warna dari variabel --warna-latar. */
+    background: var(--warna-latar);
+}
+
+
+/* ---------- HEADING (H1, H2, H3) ---------- */
+
+/*
+   Kita menulis h1, h2, h3 sekaligus karena ketiganya
+   membutuhkan aturan dasar yang sama.
+
+   Tanda koma (,) artinya beberapa selector menggunakan
+   aturan CSS yang sama.
+*/
+
+h1,
+h2,
+h3 {
+    /* Mengatur jarak antarbaris pada judul.
+       Nilai 1.2 membuat baris judul lebih rapat dibanding
+       teks paragraf biasa. */
+    line-height: 1.2;
+
+    /* Mengatur jarak di sekitar judul.
+       Urutan 3 nilai adalah:
+       margin: atas | kanan-kiri | bawah;
+
+       Jadi:
+       0     = tidak ada margin atas
+       0     = tidak ada margin kanan dan kiri
+       12px  = jarak 12px di bawah judul
+
+       Tujuannya agar judul tidak terlalu jauh dari konten
+       berikutnya. */
+    margin: 0 0 12px;
+}
+
+
+/* ---------- H1 ---------- */
+
+h1 {
+    /* Mengatur ukuran tulisan untuk judul utama.
+
+       rem adalah satuan ukuran berdasarkan font-size
+       elemen root (html).
+
+       Biasanya 1rem = 16px.
+       Jadi 2.2rem kira-kira sama dengan 35.2px.
+
+       H1 biasanya digunakan untuk judul paling utama
+       pada halaman website. */
+    font-size: 2.2rem;
+}
+
+
+/* ---------- H2 ---------- */
+
+h2 {
+    /* Mengatur ukuran tulisan untuk subjudul.
+
+       Ukurannya lebih kecil daripada H1 agar pembaca
+       bisa membedakan mana judul utama dan subjudul. */
+    font-size: 1.5rem;
+}
+
+
+/* ---------- PARAGRAPH ---------- */
+
+p {
+    /* Memberikan jarak 12px di bawah setiap paragraf.
+
+       Ini membantu memisahkan satu paragraf dengan
+       paragraf berikutnya agar tulisan tidak menumpuk. */
+    margin: 0 0 12px;
+}
+
+
+/* ---------- LINK ---------- */
+
+a {
+    /* Mengatur warna semua hyperlink atau link.
+
+       Contoh HTML:
+       <a href="https://google.com">Visit Google</a>
+
+       Warna link akan mengikuti warna utama website
+       yang sudah didefinisikan di :root. */
+    color: var(--warna-utama);
+}
+
+
+/* ---------- UNORDERED LIST ---------- */
+
+ul {
+    /* Menghilangkan bullet (titik) bawaan dari daftar <ul>.
+
+       Biasanya digunakan untuk membuat navigasi website
+       agar menu tidak memiliki bullet di depannya. */
+    list-style: none;
+
+    /* Menghilangkan jarak luar bawaan browser. */
+    margin: 0;
+
+    /* Menghilangkan jarak bagian dalam bawaan browser.
+       Secara default, <ul> biasanya memiliki padding kiri
+       untuk memberikan ruang bagi bullet. */
+    padding: 0;
+}
+
+
+/* ============================================================
+   3. HEADER & NAVIGASI
+   ============================================================ */
+
+/*
+   Header adalah bagian atas website.
+   Biasanya berisi logo, nama website, dan menu navigasi.
+
+   Contoh struktur HTML:
+
+   <header class="kepala">
+       <h1>My Website</h1>
+
+       <nav>
+           <ul>
+               <li>Home</li>
+               <li>About</li>
+               <li>Contact</li>
+           </ul>
+       </nav>
+   </header>
+
+   Di sini kita menggunakan .kepala karena titik (.)
+   digunakan untuk memilih elemen berdasarkan CLASS.
+
+   Artinya CSS ini hanya mengatur elemen HTML yang
+   memiliki class="kepala".
+*/
+
+.kepala {
+
+    /* Mengaktifkan Flexbox.
+
+       Flexbox adalah sistem CSS untuk mengatur posisi
+       elemen anak (child elements) di dalam sebuah container.
+
+       Secara default, display: flex membuat elemen anak
+       tersusun secara horizontal (dari kiri ke kanan).
+
+       Contoh:
+       Logo                  Menu
+       Bukan:
+       Logo
+       Menu
+    */
+    display: flex;
+
+
+    /* Mengatur pembagian ruang kosong antar-elemen
+       berdasarkan MAIN AXIS (sumbu utama).
+
+       Karena Flexbox secara default tersusun horizontal,
+       main axis berjalan dari kiri ke kanan.
+
+       space-between artinya:
+       - Elemen pertama berada di sebelah kiri.
+       - Elemen terakhir berada di sebelah kanan.
+       - Ruang kosong dibagikan di antara elemen.
+
+       Contoh hasil:
+       LOGO                         HOME ABOUT CONTACT
+
+       Cocok digunakan untuk memisahkan logo dan navigasi.
+    */
+    justify-content: space-between;
+
+
+    /* Mengatur posisi elemen berdasarkan CROSS AXIS
+       (sumbu silang).
+
+       Karena main axis kita horizontal, cross axis-nya
+       berjalan secara vertikal (atas ke bawah).
+
+       center artinya semua elemen disejajarkan di tengah
+       secara vertikal.
+
+       Contoh:
+       Logo dan menu memiliki posisi tengah yang sejajar,
+       sehingga tidak ada yang terlihat terlalu tinggi
+       atau terlalu rendah.
+    */
+    align-items: center;
+
+
+    /* Mengatur jarak antar-elemen anak di dalam Flexbox.
+
+       Contoh:
+       Jika ada logo dan menu, gap memberikan ruang
+       di antara keduanya sebesar 16px.
+
+       Berbeda dengan margin, gap mengatur jarak
+       antar-item secara langsung.
+    */
+    gap: 16px;
+
+
+    /* Mengatur ruang di DALAM header, yaitu jarak antara
+       konten dengan batas atau tepi header.
+
+       Karena hanya ada 2 nilai, urutannya adalah:
+       padding: atas-bawah | kanan-kiri;
+
+       Jadi:
+       14px = jarak atas dan bawah.
+       24px = jarak kiri dan kanan.
+
+       Tujuannya agar logo dan menu tidak menempel
+       langsung pada tepi header.
+    */
+    padding: 14px 24px;
+
+    /* Mengatur warna background header.
+    Mengambil warna putih dari variabel --warna-kartu. */
+    background: var(--warna-kartu);
+
+    /* Membuat garis pembatas di bagian bawah header.
+
+       1px = ketebalan garis.
+       solid = garis utuh.
+       var(--warna-garis) = warna garis.
+    */
+    border-bottom: 1px solid var(--warna-garis);
+
+    /* Membuat header tetap menempel di layar ketika
+       pengguna melakukan scroll ke bawah.
+
+       Header awalnya mengikuti posisi normal,
+       lalu menjadi sticky ketika mencapai batasnya.
+    */
+    position: sticky;
+
+    /* Menentukan jarak header dari bagian atas layar
+       ketika header sudah berada dalam posisi sticky.
+
+       0 = menempel tepat di bagian paling atas.
+    */
+    top: 0;
+
+    /* Mengatur urutan tumpukan elemen.
+
+       Nilai 10 membantu header tampil di depan konten
+       lain ketika elemen-elemen tersebut bertumpuk,
+       dalam stacking context yang sama.
+    */
+    z-index: 10;
+
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-decoration: none;
+    color: var(--warna-teks);
+}
+
+.logo span {
+    color: var(--warna-utama);
+}
+
+/* selector KETURUNAN */
+
+.menu {
+    display: flex;
+    gap: 20px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: var(--warna-redup);
+    font-weight: 500;
+}
+
+.menu a:hover {
+    /* pseudo-class: saat kursor di atasnya */
+    color: var(--warna-utama);
+}
+
+/* ---------- Tombol (dipakai di banyak tempat) ---------- */
+
+.tombol {
+    /* Membuat elemen tampil seperti tombol,
+       tetapi tetap bisa berada sejajar dengan elemen lain.
+
+       inline-block = bisa sejajar seperti teks/link,
+       tetapi tetap bisa diberi width, height, padding, dan margin. */
+    display: inline-block;
+
+    /* Memberikan ruang DI DALAM tombol.
+
+       10px = jarak atas dan bawah.
+       18px = jarak kiri dan kanan.
+
+       Semakin besar padding, semakin besar area tombolnya. */
+    padding: 10px 18px;
+
+    /* Membuat garis tepi tombol setebal 2px.
+       solid = garis lurus, bukan putus-putus.
+       var(--warna-utama) = mengambil warna utama dari CSS variable. */
+    border: 2px solid var(--warna-utama);
+
+    /* Membuat sudut tombol melengkung.
+
+       999px adalah nilai besar agar bentuk tombol menjadi sangat bulat
+       seperti kapsul (pill-shaped). */
+    border-radius: 999px;
+
+    /* Memberikan warna latar belakang tombol.
+       Menggunakan warna utama yang sudah didefinisikan di :root. */
+    background: var(--warna-utama);
+
+    /* Mengatur warna tulisan menjadi putih. */
+    color: #ffffff;
+
+    /* Menggunakan jenis font dan ukuran font yang diwarisi
+       dari elemen induknya (parent).
+
+       Jadi tombol mengikuti gaya tulisan di sekitarnya. */
+    font: inherit;
+
+    /* Membuat tulisan lebih tebal.
+       600 = semi-bold. */
+    font-weight: 600;
+
+    /* Menghilangkan garis bawah bawaan link (<a>).
+
+       Biasanya link memiliki underline secara default.
+       text-decoration: none menghilangkannya. */
+    text-decoration: none;
+
+    /* Mengubah kursor menjadi bentuk tangan ketika diarahkan
+       ke tombol.
+
+       Ini memberi petunjuk visual bahwa tombol bisa diklik. */
+    cursor: pointer;
+}
+
+
+.tombol:hover {
+    background: var(--warna-utama-gelap);
+    border-color: var();
+
+
+
+}
+
+/* ---------- Tombol variasi: Outline Button ---------- */
+
+.tombol-garis {
+    /* Menghilangkan warna background tombol.
+
+       transparent = transparan.
+       Jadi, warna background tidak terlihat dan
+       background halaman di belakangnya akan terlihat. */
+    background: transparent;
+
+    /* Mengubah warna tulisan menjadi warna utama website.
+
+       var(--warna-utama) mengambil nilai dari CSS variable
+       yang sudah didefinisikan di :root. */
+    color: var(--warna-utama);
+}
+
+
+/* ---------- Hover Effect ---------- */
+
+/* :hover adalah PSEUDO-CLASS.
+
+   Artinya, CSS ini aktif ketika pengguna
+   mengarahkan mouse ke elemen tersebut. */
+
+.tombol-garis:hover {
+    /* Ketika mouse diarahkan ke tombol,
+       warna tulisan berubah menjadi putih. */
+    color: #ffffff;
+}
+
+
+/* ---------- Active Button ---------- */
+
+/* .tombol-garis.aktif berarti satu elemen HTML
+   memiliki DUA class sekaligus:
+   1. tombol-garis
+   2. aktif
+
+   Tidak ada spasi di antara kedua class tersebut. */
+
+.tombol-garis.aktif {
+
+    /* Memberikan background dengan warna utama website.
+       Jadi, tombol yang aktif memiliki background berwarna. */
+    background: var(--warna-utama);
+
+    /* Mengubah warna tulisan menjadi putih
+       agar terlihat jelas di atas background berwarna. */
+    color: #ffffff;
+}
+
+/* ---------- 4. HERO ---------- */
+
+/* MAIN: Container utama seluruh konten website */
+main {
+    /* Membatasi lebar maksimum menjadi 960px.
+       Elemen boleh lebih kecil, tetapi tidak lebih besar dari 960px. */
+    max-width: 960px;
+
+    /* 0 = tidak ada margin atas dan bawah.
+       auto = membagi ruang kosong kiri dan kanan secara rata.
+       Hasilnya: container berada di tengah halaman. */
+    margin: 0 auto;
+
+    /* Memberikan ruang DI DALAM elemen.
+       0 = padding atas dan bawah.
+       24px = padding kiri dan kanan. */
+    padding: 0 24px;
+}
+
+
+/* HERO: Bagian pengenalan utama website */
+.hero {
+    /* Mengaktifkan Flexbox.
+       Elemen anak langsung (avatar dan teks) disusun horizontal
+       karena default flex-direction adalah row. */
+    display: flex;
+
+    /* Mengatur posisi elemen anak pada cross axis.
+       Karena arahnya horizontal (row), cross axis adalah vertikal.
+       center = avatar dan teks sejajar di tengah secara vertikal. */
+    align-items: center;
+
+    /* Memberikan jarak ANTARA elemen anak Flexbox sebesar 32px.
+       Di sini jaraknya adalah antara avatar dan teks. */
+    gap: 32px;
+
+    /* Memberikan ruang DI DALAM hero.
+       Urutan: atas | kiri-kanan | bawah.
+       56px = atas, 0 = kiri-kanan, 40px = bawah. */
+    padding: 56px 0 40px;
+}
+
+
+/* AVATAR: Lingkaran foto atau inisial profil */
+.avatar {
+    /* Shorthand untuk tiga properti Flexbox:
+       flex-grow: 0   -> tidak boleh membesar.
+       flex-shrink: 0 -> tidak boleh mengecil.
+       flex-basis: 140px -> ukuran dasar lebarnya 140px.
+
+       Jadi avatar mempertahankan lebar 140px. */
+    flex: 0 0 140px;
+
+    /* Menentukan tinggi avatar sebesar 140px. */
+    height: 140px;
+
+    /* Mengaktifkan Flexbox DI DALAM avatar.
+       Tujuannya untuk mengatur posisi isi avatar,
+       misalnya huruf inisial agar berada di tengah. */
+    display: flex;
+
+    /* Mengatur isi pada main axis.
+       Default direction adalah row (horizontal).
+       center = isi berada di tengah secara horizontal. */
+    justify-content: center;
+
+    /* Mengatur isi pada cross axis.
+       Karena direction adalah row, cross axis adalah vertikal.
+       center = isi berada di tengah secara vertikal. */
+    align-items: center;
+
+    /* Membuat sudut avatar membulat.
+       50% menghasilkan lingkaran jika lebar dan tinggi sama. */
+    border-radius: 50%;
+
+    /* Mengatur warna background menggunakan CSS variable
+       warna utama yang sudah didefinisikan di :root. */
+    background: var(--warna-utama);
+
+    /* Mengatur warna tulisan di dalam avatar menjadi putih. */
+    color: #ffffff;
+
+    /* Mengatur ukuran tulisan.
+       2.6rem = 2.6 kali ukuran font root HTML.
+       Jika root font-size 16px, hasilnya 41.6px. */
+    font-size: 2.6rem;
+
+    /* Mengatur ketebalan tulisan.
+       700 = bold. */
+    font-weight: 700;
+}
+
+
+/* HERO-TEKS: Container untuk semua teks di bagian hero */
+.hero-teks {
+    /* Membuat elemen mengambil sisa ruang yang tersedia
+       di dalam parent .hero setelah avatar dan gap diperhitungkan.
+
+       flex: 1 berarti elemen boleh tumbuh untuk mengisi ruang kosong. */
+    flex: 1;
+}
+
+
+/* SAPAAN: Greeting atau teks sapaan */
+.sapaan {
+    /* Menggunakan warna utama website untuk tulisan. */
+    color: var(--warna-utama);
+
+    /* Mengatur ketebalan tulisan.
+       600 = semi-bold. */
+    font-weight: 600;
+
+    /* Memberikan jarak DI LUAR elemen bagian bawah sebesar 4px.
+       Berguna untuk memberi jarak dengan teks berikutnya. */
+    margin-bottom: 4px;
+}
+
+
+/* PERAN: Teks role atau profesi */
+.peran {
+    /* Menggunakan warna sekunder/redup.
+       Biasanya dipakai untuk teks yang tidak perlu terlalu menonjol. */
+    color: var(--warna-redup);
+
+    /* Mengatur ketebalan tulisan.
+       500 = medium, sedikit lebih tebal dari normal. */
+    font-weight: 500;
+}
+
+
+/* ---------- 5. BAGIAN & KARTU (BOX MODEL) ---------- */
+
+
+/* BAGIAN: Container untuk setiap section website */
+.bagian {
+
+    /* Mengatur warna latar belakang section.
+       Mengambil warna putih dari CSS variable --warna-kartu
+       yang sudah didefinisikan di :root. */
+    background: var(--warna-kartu);
+
+
+    /* Membuat garis tepi di sekeliling section.
+
+       1px = ketebalan garis.
+       solid = garis utuh.
+       var(--warna-garis) = warna garis dari CSS variable.
+
+       BORDER adalah garis yang mengelilingi elemen. */
+    border: 1px solid var(--warna-garis);
+
+
+    /* Membuat sudut section menjadi melengkung.
+
+       Mengambil nilai dari CSS variable --radius.
+       Misalnya, jika --radius: 12px, maka sudutnya
+       akan memiliki lengkungan sebesar 12px. */
+    border-radius: var(--radius);
+
+
+    /* Memberikan ruang DI DALAM section.
+
+       28px = jarak yang sama pada semua sisi:
+       - Atas
+       - Bawah
+       - Kiri
+       - Kanan
+
+       Tujuannya agar isi section tidak menempel
+       langsung pada garis tepi (border).
+
+       PADDING = ruang di dalam elemen. */
+    padding: 28px;
+
+
+    /* Memberikan jarak DI LUAR section,
+       tepatnya pada bagian bawah sebesar 24px.
+
+       Tujuannya agar section ini tidak terlalu
+       berdekatan dengan section berikutnya.
+
+       MARGIN = ruang di luar elemen. */
+    margin-bottom: 24px;
+}
+
+
+/* STATISTIK: Container untuk beberapa kartu statistik */
+.statistik {
+
+    /* Mengaktifkan Flexbox.
+
+       Elemen anak langsung di dalam .statistik
+       (misalnya beberapa <li>) akan disusun horizontal
+       dari kiri ke kanan secara default. */
+    display: flex;
+
+
+    /* Memberikan jarak antar-kartu statistik sebesar 16px.
+
+       Misalnya:
+       KARTU 1    16px    KARTU 2    16px    KARTU 3
+
+       GAP mengatur jarak antar-elemen anak Flexbox. */
+    gap: 16px;
+
+
+    /* Memberikan jarak DI LUAR bagian statistik,
+       tepatnya pada bagian atas sebesar 20px.
+
+       Tujuannya agar kartu statistik tidak terlalu
+       menempel pada konten yang berada di atasnya. */
+    margin-top: 20px;
+}
+
+
+/* STATISTIK LI: Mengatur setiap kartu statistik */
+
+.statistik li {
+
+    /* flex: 1 membuat setiap kartu bisa membesar
+       untuk mengambil ruang yang tersedia.
+
+       Karena semua kartu memiliki nilai flex yang sama,
+       ruang kosong akan dibagikan secara merata.
+
+       Hasilnya: tiga kartu memiliki lebar yang sama. */
+    flex: 1;
+
+
+    /* Memberikan ruang DI DALAM setiap kartu.
+
+       16px = jarak atas, bawah, kiri, dan kanan.
+
+       Tujuannya agar tulisan di dalam kartu
+       tidak menempel pada pinggirannya. */
+    padding: 16px;
+
+
+    /* Membuat sudut setiap kartu menjadi melengkung.
+       Menggunakan nilai dari CSS variable --radius. */
+    border-radius: var(--radius);
+
+
+    /* Mengatur warna latar belakang kartu.
+
+       Mengambil warna dari --warna-latar.
+       Berbeda dengan section utama yang menggunakan
+       --warna-kartu, kartu statistik menggunakan
+       warna latar belakang halaman. */
+    background: var(--warna-latar);
+
+
+    /* Mengatur posisi teks di dalam kartu.
+
+       center = semua teks disejajarkan di tengah
+       secara horizontal. */
+    text-align: center;
+}
+
+
+/* STATISTIK STRONG: Mengatur angka utama statistik */
+
+.statistik strong {
+
+    /* Mengubah elemen strong menjadi block element.
+
+       Secara default, <strong> adalah inline element.
+       display: block membuatnya berada pada baris sendiri
+       sehingga elemen berikutnya bisa berada di bawahnya.
+
+       Contoh:
+       85%
+       Projects Completed */
+    display: block;
+
+
+    /* Mengatur ukuran tulisan angka statistik.
+
+       1.8rem = 1.8 kali ukuran font root HTML.
+       Jika root font-size 16px, hasilnya 28.8px.
+
+       Tujuannya agar angka statistik lebih besar
+       dan lebih mudah terlihat. */
+    font-size: 1.8rem;
+
+
+    /* Menggunakan warna utama website
+       untuk membuat angka statistik lebih menonjol. */
+    color: var(--warna-utama);
+}
+
+
+/* STATISTIK SPAN: Mengatur keterangan statistik */
+
+.statistik span {
+
+    /* Menggunakan warna teks sekunder/redup.
+       Membuat keterangan tidak lebih menonjol
+       daripada angka statistik. */
+    color: var(--warna-redup);
+
+
+    /* Mengatur ukuran tulisan menjadi 0.9rem.
+
+       Jika root font-size 16px:
+       0.9rem = 14.4px.
+
+       Jadi ukuran keterangannya sedikit lebih kecil
+       daripada ukuran tulisan normal. */
+    font-size: 0.9rem;
+}
+
+
+/* DAFTAR-KEAHLIAN: Container untuk daftar skill */
+
+.daftar-keahlian {
+
+    /* Mengaktifkan Flexbox.
+
+       Setiap elemen anak (misalnya tag skill)
+       akan disusun secara horizontal dari kiri ke kanan. */
+    display: flex;
+
+
+    /* Mengizinkan elemen anak pindah ke baris berikutnya
+       jika ruang horizontal sudah tidak mencukupi.
+
+       wrap = boleh turun ke baris berikutnya.
+       nowrap = tetap satu baris, meskipun bisa meluap.
+
+       Contoh:
+       Python   SQL   Excel
+       Machine Learning   NLP   Git
+
+       Ini berguna ketika jumlah skill terlalu banyak
+       atau ketika website dibuka di layar kecil. */
+    flex-wrap: wrap;
+
+
+    /* Memberikan jarak antar-item sebesar 10px.
+
+       GAP mengatur jarak antar-item secara horizontal
+       maupun vertikal ketika item berpindah baris. */
+    gap: 10px;
+}
+
+.daftar-keahlian li {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--warna-latar);
+    border: 1px solid var(--warna-garis);
+    font-size: 0.95rem;
+}
+
+
+/*code between this yang kelupaan */
+
+/* ---------- 6. PROYEK ---------- */
+.alat-saring {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.grup-tombol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.grup-tombol .tombol {
+    padding: 6px 14px;
+    font-size: 0.9rem;
+}
+
+.info-hasil {
+    color: var(--warna-redup);
+    font-size: 0.9rem;
+}
+
+.daftar-proyek {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.kartu-proyek {
+    flex: 1 1 260px;
+    /* boleh membesar/mengecil, lebar dasar 260px */
+    display: flex;
+    flex-direction: column;
+    /* isi kartu tersusun dari atas ke bawah */
+    padding: 20px;
+    border: 1px solid var(--warna-garis);
+    border-radius: var(--radius);
+    background: var(--warna-latar);
+}
+
+
+.kartu-proyek p {
+    flex: 1;
+    color: var(--warna-redup);
+}
+
+/* dorong tombol */
+
+.label {
+    align-self: flex-start;
+    /* jangan melebar selebar kartu */
+    padding: 2px 10px;
+    margin-bottom: 10px;
+    border-radius: 999px;
+    background: var(--warna-utama);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}

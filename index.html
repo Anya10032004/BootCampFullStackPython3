@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+ PYTHON FULLSTACK AI ENGINEER — Kelas Santai (kelas.kelasantai.online)
+ Modul 3 — Frontend dengan Next.js
+ Pertemuan 16 : DASAR WEB FRONTEND (HTML, CSS, JS)
+=====================================================================
+ Studi kasus : Halaman profil statis "Budi Santoso"
+ File        : index.html  -> STRUKTUR  (apa saja isi halaman)
+               style.css   -> TAMPILAN  (bagaimana rupanya)
+               script.js   -> PERILAKU  (apa yang terjadi saat diklik)
+
+ Cara menjalankan (pilih salah satu):
+   a) Klik dua kali index.html (terbuka di browser), atau
+   b) VS Code -> klik kanan index.html -> "Open with Live Server", atau
+   c) python praktik_pertemuan_16.py   (server lokal di http://127.0.0.1:8000)
+=====================================================================
+-->
+<html lang="id">
+
+<head>
+  <!-- <head> berisi informasi UNTUK BROWSER, tidak tampil di halaman -->
+  <meta charset="UTF-8">
+  <!-- Wajib agar halaman tidak mengecil di layar HP -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Profil Budi Santoso, peserta Python Fullstack AI Engineer di Kelas Santai.">
+  <title>Budi Santoso — Profil</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ============ HEADER: identitas situs + navigasi ============ -->
+  <header class="kepala">
+    <a class="logo" href="#beranda">budi<span>.dev</span></a>
+
+    <nav aria-label="Navigasi utama">
+      <ul class="menu">
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#keahlian">Keahlian</a></li>
+        <li><a href="#proyek">Proyek</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <button id="tombol-tema" class="tombol tombol-garis" type="button">Mode gelap</button>
+  </header>
+
+  <!-- ============ MAIN: isi utama, hanya boleh SATU per halaman ============ -->
+  <main>
+
+    <!-- HERO: perkenalan singkat -->
+    <section id="beranda" class="hero">
+      <div class="avatar" aria-hidden="true">BS</div>
+      <div class="hero-teks">
+        <p class="sapaan" id="sapaan">Halo!</p>
+        <h1>Saya Budi Santoso</h1>
+        <p class="peran">Calon Fullstack AI Engineer · Bandung</p>
+        <p>
+          Sedang belajar membangun aplikasi web bertenaga AI dari nol:
+          backend Flask, LLM DeepSeek, lalu frontend Next.js.
+        </p>
+        <a class="tombol" href="#kontak">Hubungi saya</a>
+      </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section id="tentang" class="bagian">
+      <h2>Tentang Saya</h2>
+      <p>
+        Saya peserta course <strong>Python Fullstack AI Engineer</strong> di Kelas Santai.
+        Sebelumnya saya bekerja sebagai staf administrasi dan belum pernah coding.
+        Sekarang saya sudah bisa membuat REST API dan chatbot berbasis dokumen.
+      </p>
+
+      <!-- Tiga kartu angka: diisi tetap (statis) di HTML -->
+      <ul class="statistik">
+        <li><strong>15</strong><span>pertemuan selesai</span></li>
+        <li><strong id="jumlah-proyek">0</strong><span>proyek dibuat</span></li>
+        <li><strong>30</strong><span>jam belajar</span></li>
+      </ul>
+    </section>
+
+    <!-- KEAHLIAN: isinya DIBUAT OLEH JAVASCRIPT dari array (lihat script.js) -->
+    <section id="keahlian" class="bagian">
+      <h2>Keahlian</h2>
+      <ul id="daftar-keahlian" class="daftar-keahlian">
+        <!-- <li> akan diisi oleh script.js memakai .map() -->
+      </ul>
+    </section>
+
+    <!-- PROYEK: bisa disaring per kategori dan dicari -->
+    <section id="proyek" class="bagian">
+      <h2>Proyek</h2>
+
+      <div class="alat-saring">
+        <div id="tombol-kategori" class="grup-tombol" role="group" aria-label="Saring kategori">
+          <!-- tombol kategori diisi oleh script.js -->
+        </div>
+        <label class="kotak-cari">
+          <span class="hanya-pembaca-layar">Cari proyek</span>
+          <input id="input-cari" type="search" placeholder="Cari proyek...">
+        </label>
+      </div>
+
+      <p id="info-hasil" class="info-hasil"></p>
+
+      <div id="daftar-proyek" class="daftar-proyek">
+        <!-- <article> kartu proyek diisi oleh script.js -->
+      </div>
+
+      <!-- Panel detail: muncul saat tombol "Lihat detail" diklik (.find()) -->
+      <aside id="panel-detail" class="panel-detail" hidden>
+        <h3 id="detail-judul"></h3>
+        <p id="detail-isi"></p>
+        <button id="tutup-detail" class="tombol tombol-garis" type="button">Tutup</button>
+      </aside>
+    </section>
+
+    <!-- KONTAK: form sederhana, divalidasi dengan JavaScript -->
+    <section id="kontak" class="bagian">
+      <h2>Kontak</h2>
+      <form id="form-kontak" class="form-kontak" novalidate>
+        <label for="nama">Nama</label>
+        <input id="nama" name="nama" type="text" placeholder="Nama Anda">
+
+        <label for="pesan">Pesan</label>
+        <textarea id="pesan" name="pesan" rows="4" placeholder="Tulis pesan (minimal 10 karakter)"></textarea>
+
+        <button class="tombol" type="submit">Kirim pesan</button>
+        <!-- aria-live: pembaca layar ikut membacakan saat teksnya berubah -->
+        <p id="status-form" class="status-form" aria-live="polite"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="kaki">
+    <p>&copy; <span id="tahun"></span> Budi Santoso · Dibuat di Kelas Santai</p>
+  </footer>
+
+  <!-- Script diletakkan di AKHIR body supaya semua elemen di atas sudah ada
+       saat JavaScript mulai mencarinya. -->
+  <script src="script.js"></script>
+</body>
+
+</html>

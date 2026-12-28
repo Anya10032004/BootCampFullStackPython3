@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anya</title>
+    <link rel="stylesheet" href="stylee.css"> 
+</head>
+<body> <!--Kerangka yang user lihat di website-->
+    <!----====Body contains some part===--> 
+
+    <!----====Part ONE: Header or the head====--> 
+    <header class = "kepala">   
+    <a class="logo" href="#beranda">Fina <span>.dev </span> </a>
+    <nav aria-label="navigasi utama">
+        <ul class="menu"> 
+            <li><a href="#about">About</a></li>
+            <li><a href="#myskill">My skills</a></li>
+            <li><a href="#project">My skills</a></li>
+            <li><a href="#contact">Contact</li>
+        </ul>
+
+    </nav> 
+    <button id="tombol-tema" class="tombol tombol garis" type="button">Dark mode</button>
+   </header>
+
+   <!----====Part TWO: Main or the main of the website content, only one in each page====--> 
+   <main>
+    <!----Because we are making a portofolio website, the content inside the main part are: -->
+
+    <!--Basic intro-->
+    <section id = "intro" class="bagian">
+        <div class="avatar" aria-hidden="true">FV</div>
+        <div class="teks">
+            <p class="greetings" id="greetings">Haloo, Welcome</p>
+            <h1>My name is Sefanya Putri Novira</h1>
+            <p class="role">Computer Science in her finale year</p>
+            <p>
+                "A computer science in her finale year who is....s"
+            </p>
+            <a class="button" href="contact">Contact Me</a>
+        </div>
+
+    </section>
+
+    <!--Explain about yourself-->
+    <section id="about" class="bagian">
+        <h2>About Me</h2>
+        <p>
+            Curently intrested in...
+        </p>
+        <ul class="statistik">
+            <li><strong>15</strong><span>Pertemuan selesai</span></li>
+            <li><strong id="proyeks">6</strong><span>Project</span></li>
+            <li><strong>30</strong><span>Jam Belajar</span></li>
+        </ul>
+    </section>
+
+    <!--Explain your skill-->
+    <section id="myskill" class="bagian">
+        <h2>My Skills</h2>
+        <ul id="skill_list" class="skill_list"> 
+
+        </ul>
+    </section>
+
+    <!--Projects showcase-->
+    <section id="project" class="bagian">
+        <div id="category_button" class="grup_tombol" role=""group" aria-l></div>
+        <div class="search_place">
+            <label class="search_bar">
+              <span class="hanya-membaca-layar"></span>
+              <input id="input-cari" type="search" placeholder="Cari proyek"></input>
+            </label>
+        
+        </div>
+        <p id="info-hasil" class="info-hasil"></p>
+        <div id="daftar-proyek" class="daftar-proyek">
+        </div>
+        <aside id="panel-detail" class="panel-detail">
+            <h3 id="detail-judul"></h3>
+            <p id="detail-isi"></p>
+            <buttn id="tutup-detail" class="tombol tombol-garis" type="button">Tutup</buttn>
+        </aside>
+    </section>
+
+    <!--Contact-->
+    <section>
+        <h2>Contact</h2>
+        <form id="form-kotak" class="form-kotak" >
+            <label for="nama">Name</label>
+            <input id="nama" name="name">
+
+        </form>
+    </section>
+
+   </main>
+
+
+</body>
+</html>
+
+
